@@ -1,9 +1,9 @@
 FROM jrmsdev/debian-forky:latest
 
 LABEL maintainer="Jeremías <jrmsdev@gmail.com>"
-LABEL version="261013"
+LABEL version="261130"
 
-ENV JRMSDEV_UPGRADE=261013
+ENV JRMSDEV_UPGRADE=261130
 
 USER root:root
 WORKDIR /root

@@ -1,9 +1,9 @@
-FROM debian:forky-20261005-slim
+FROM debian:forky-20261123-slim
 
 LABEL maintainer="Jeremías <jrmsdev@gmail.com>"
-LABEL version="261013"
+LABEL version="261130"
 
-ENV JRMSDEV_UPGRADE=261013
+ENV JRMSDEV_UPGRADE=261130
 
 USER root:root
 WORKDIR /root
