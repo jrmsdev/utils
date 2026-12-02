@@ -24,6 +24,7 @@ claude:
 
 .PHONY: check
 check:
+	@shellcheck -s bash -e SC1091 etc/bashrc etc/bash_aliases
 	@git ls-files '*.sh' | xargs shellcheck
 	@python3 -m py_compile $(PY_COMPILE) \
 		&& rm -rf __pycache__ bin/__pycache__
