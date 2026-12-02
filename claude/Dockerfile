@@ -58,7 +58,7 @@ RUN bash --version
 
 RUN git config --global alias.st status
 
-ENV JRMSDEV_CLAUDE_UPGRADE=2.1.332
+ENV JRMSDEV_CLAUDE_UPGRADE=2.1.334
 
 RUN curl -fsSL https://claude.ai/install.sh | bash
 
