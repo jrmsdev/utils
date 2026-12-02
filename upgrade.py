@@ -170,13 +170,13 @@ def run_debian_devel():
 
 def run_claude():
     print("[claude-code]")
-    current = read_current(CLAUDE_DOCKERFILE, r"ENV JRMSDEV_CLAUDE_UPGRADE=(\S+)")
+    current = read_current(CLAUDE_DOCKERFILE, r"ENV JRMSDEV_CLAUDE_VERSION=(\S+)")
     latest  = get_latest_claude()
     return check(
         "claude-code", current, latest,
         CLAUDE_DOCKERFILE,
-        r"ENV JRMSDEV_CLAUDE_UPGRADE=\S+",
-        f"ENV JRMSDEV_CLAUDE_UPGRADE={latest}",
+        r"ENV JRMSDEV_CLAUDE_VERSION=\S+",
+        f"ENV JRMSDEV_CLAUDE_VERSION={latest}",
     )
 
 
