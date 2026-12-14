@@ -148,7 +148,13 @@ def main():
         help='print the docker mounts/volumes needed for claude internal '
              'files, then exit without running the container',
     )
+    parser.add_argument(
+        '--devel', action='store_true',
+        help='use the jrmsdev/claude-devel docker image',
+    )
     args = parser.parse_args()
+
+    image = 'jrmsdev/claude-devel' if args.devel else 'jrmsdev/claude'
 
     user = subprocess.check_output(['id', '-u', '-n']).decode().strip()
     uid = os.getuid()
@@ -260,7 +266,7 @@ def main():
         *vol_args,
         '--entrypoint', entrypoint,
         '--workdir', workdir,
-        'jrmsdev/claude',
+        image,
     ]
 
     os.execvp('docker', cmd)
