@@ -25,6 +25,8 @@ RUN apt-get clean \
 		/var/cache/apt/archives/*.deb \
 		/var/cache/apt/*cache.bin
 
+RUN npm install -g pyright typescript-language-server
+
 ARG USER_NAME=jrmsdev
 
 ENV USER_NAME=${USER_NAME}
