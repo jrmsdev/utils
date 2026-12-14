@@ -4,6 +4,7 @@ PY_COMPILE := upgrade.py bin/claude.py
 all:
 	@$(MAKE) debian-base
 	@$(MAKE) -j2 debian claude
+	@$(MAKE) claude-devel
 
 .PHONY: debian-base
 debian-base:
@@ -21,6 +22,10 @@ debian:
 .PHONY: claude
 claude:
 	@cd ./claude && ./build.sh
+
+.PHONY: claude-devel
+claude-devel:
+	@cd ./claude-devel && ./build.sh
 
 .PHONY: check
 check:
