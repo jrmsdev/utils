@@ -38,6 +38,8 @@ ENV USER=${USER_NAME}
 ENV HOME=/home/${USER_NAME}
 
 RUN bash --version
+RUN npm version
+RUN npx --version
 RUN /usr/local/bin/claude --version
 
 ENTRYPOINT ["/usr/local/bin/user-login.sh"]
